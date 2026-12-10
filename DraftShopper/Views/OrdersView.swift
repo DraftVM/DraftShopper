@@ -168,6 +168,7 @@ struct OrderDetailView: View {
         }
         .navigationTitle(order.number)
         .inlineNavigationTitle()
+        .onAppear { if EvalFaults.crashesOrderDetail { EvalFaults.crashOpeningOrder(order.number) } }
         .sensoryFeedback(.success, trigger: boughtAgain)
         .alert("We're Here to Help", isPresented: $showingHelp) {
             Button("OK", role: .cancel) {}
