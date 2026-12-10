@@ -177,6 +177,7 @@ struct CheckoutView: View {
                 payment: payment, address: trimmedAddress
             )
             try? modelContext.save()
+            if EvalFaults.orderSyncFails { EvalFaults.reportOrderSyncFailure(order.number) }
             isPlacing = false
             placedOrder = order
         }
